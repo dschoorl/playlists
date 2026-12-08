@@ -59,7 +59,7 @@ dependencies {
     implementation('org.liquibase:liquibase-core')
 	implementation('org.mariadb.jdbc:mariadb-java-client')
     implementation("org.jsoup:jsoup:1.24.1")
-    implementation("se.michaelthelin.spotify:spotify-web-api-java:7.1.0")
+    implementation("se.michaelthelin.spotify:spotify-web-api-java:11.0.0")
     implementation("info.debatty:java-string-similarity:2.0.0")
     testImplementation('org.springframework.boot:spring-boot-starter-test') {
         exclude module: 'junit'

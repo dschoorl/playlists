@@ -144,14 +144,10 @@ public class SpotifyCatalogService implements MusicCatalogService {
     }
 
     private Optional<SongFromCatalog> selectRightResult(Song song, Paging<Track> searchResult) {
-        // select track with highest popularity score
-        Track mostPopularTrack = null;
-        for (Track candidate : searchResult.getItems()) {
-            if (mostPopularTrack == null || mostPopularTrack.getPopularity() < candidate.getPopularity()) {
-                mostPopularTrack = candidate;
-            }
-        }
-        return mostPopularTrack == null ? Optional.empty() : Optional.of(makeSongFromCatalog(song, mostPopularTrack));
+        // spotify-web-api-java 11 no longer models track popularity; Spotify orders
+        // search results by relevance, so take the top hit
+        Track[] items = searchResult.getItems();
+        return items.length == 0 ? Optional.empty() : Optional.of(makeSongFromCatalog(song, items[0]));
     }
 
     @Override
@@ -173,7 +169,7 @@ public class SpotifyCatalogService implements MusicCatalogService {
     }
 
     private CatalogPlaylist createPlaylistWithName(String newPlaylistName) {
-        var createRequest = spotifyApi.createPlaylist(currentUser.getId(), newPlaylistName).build();
+        var createRequest = spotifyApi.createPlaylist(newPlaylistName).build();
         try {
             return makePlaylist(createRequest.execute());
         } catch (IOException | SpotifyWebApiException | ParseException e) {
@@ -221,7 +217,7 @@ public class SpotifyCatalogService implements MusicCatalogService {
 
     private SnapshotResult addToPlaylistOnSpotify(String playlistId, String[] trackIds)
             throws IOException, SpotifyWebApiException {
-        var request = spotifyApi.addItemsToPlaylist(playlistId, trackIds).build();
+        var request = spotifyApi.addItemsToPlaylist(playlistId).uris(Arrays.asList(trackIds)).build();
         SnapshotResult response = null;
         while (response == null) {
             try {
@@ -241,7 +237,7 @@ public class SpotifyCatalogService implements MusicCatalogService {
         var trackIterator = PlaylistTrackIterator.create(spotifyApi, playlist.playlistId());
         var songsFromCatalog = new ArrayList<SongFromCatalog>(trackIterator.size());
         while (trackIterator.hasNext()) {
-            var track = trackIterator.next().getTrack();
+            var track = trackIterator.next().getItem();
             if (track instanceof Track) {
                 songsFromCatalog.add(makeSongFromCatalog((Track) track));
             } else {

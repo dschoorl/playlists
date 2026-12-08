@@ -17,7 +17,7 @@ public class PlaylistIterator extends BasePagingIterator<PlaylistSimplified> {
     @Override
     public Paging<PlaylistSimplified> getResults(int offset) throws IOException, SpotifyWebApiException {
         try {
-			return spotifyApi.getListOfCurrentUsersPlaylists().offset(offset).build().execute();
+			return spotifyApi.getCurrentUsersPlaylists().offset(offset).build().execute();
 		} catch (ParseException | SpotifyWebApiException | IOException e) {
 			throw new RuntimeException(e);
 		}
