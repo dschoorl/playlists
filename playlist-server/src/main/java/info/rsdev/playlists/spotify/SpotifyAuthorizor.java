@@ -109,7 +109,7 @@ public class SpotifyAuthorizor {
 	public String getAuthorizationCodeUrlMessage(SpotifyApi spotifyApi) {
     	try {
 	    	AuthorizationCodeUriRequest authorizationCodeUriRequest = spotifyApi.authorizationCodeUri()
-	              .scope("playlist-read-private playlist-modify-private playlist-modify user-read-private user-read-email")
+	              .scope("playlist-read-private playlist-modify-private playlist-modify-public user-read-private user-read-email")
 	              .build();
 	    	return String.format("Get your authCode through your web browser at:%n%s%n", authorizationCodeUriRequest.execute());
     	} catch (Exception e) {

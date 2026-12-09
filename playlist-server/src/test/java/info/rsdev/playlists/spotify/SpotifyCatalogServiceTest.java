@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -35,7 +36,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @Disabled("This test is meant for manual execution, because it needs a valid Spotify authorization code")
 @ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = SpringCommonConfig.class)
+@ActiveProfiles("spotify")
+@ContextConfiguration(classes = { SpringCommonConfig.class, SpotifyCatalogService.class, SpotifyAuthorizor.class })
 public class SpotifyCatalogServiceTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SpotifyCatalogServiceTest.class);
@@ -56,4 +58,13 @@ public class SpotifyCatalogServiceTest {
         var song = new Song("Bruno Mars & Cardi B", "Finesse");
         var searchHit = subjectUnderTest.findSong(song);
         assertNotNull(searchHit);
-    }}
+    }
+
+    @Test
+    void getOrCreatePlaylist() throws Exception {
+        LOGGER.info("Start test");
+        var playlist = subjectUnderTest.getOrCreatePlaylist("rsd-v11-migration-smoke-test");
+        assertNotNull(playlist);
+        assertNotNull(playlist.playlistId());
+    }
+}
