@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { SpotifyService } from '../spotify.service';
 import { Router } from '@angular/router';
 import { ProfileComponent } from '../profile/profile.component';
@@ -13,6 +13,7 @@ const CONNECT_IN_PROGRESS_KEY = 'playlists.connect_in_progress';
   standalone: true,
   imports: [ProfileComponent],
   templateUrl: './connect.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './connect.component.scss',
 })
 export class ConnectComponent implements OnInit {

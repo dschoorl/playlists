@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SpotifyService } from '../spotify.service';
 import { UserProfile } from '@spotify/web-api-ts-sdk';
 
@@ -7,6 +7,7 @@ import { UserProfile } from '@spotify/web-api-ts-sdk';
   standalone: true,
   imports: [],
   templateUrl: './profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './profile.component.scss',
 })
 export class ProfileComponent {

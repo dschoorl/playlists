@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ProfileComponent } from '../spotify/profile/profile.component';
 import { Song } from './main.model';
 import { HttpClient } from '@angular/common/http';
@@ -17,6 +17,7 @@ import { matchesTrack } from '../../util/SongMatcher';
   standalone: true,
   imports: [ProfileComponent],
   templateUrl: './main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.scss',
 })
 export class MainComponent {
